@@ -63,6 +63,6 @@ function turn(n){if(end)return;if(auto){if((d+2)%4===n)return;stop();auto=false}
 addEventListener('keydown',e=>{const n=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key);if(n>=0){e.preventDefault();turn(n)}else if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();start.click()}})
 board.onpointerdown=e=>{board.setPointerCapture(e.pointerId);pointer=[e.clientX,e.clientY]}
 board.onpointerup=e=>{if(!pointer)return;const x=e.clientX-pointer[0],y=e.clientY-pointer[1];pointer=null;if(Math.max(Math.abs(x),Math.abs(y))>12)turn(Math.abs(x)>Math.abs(y)?x>0?1:3:y>0?2:0)}
-document.onvisibilitychange=()=>{if(document.hidden&&run){stop();status('已暂停')}}
+document.onvisibilitychange=()=>{if(document.hidden&&run&&!auto){stop();status('已暂停')}}
 init()
 </script></html>
