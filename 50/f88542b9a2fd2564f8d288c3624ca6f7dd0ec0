@@ -1,0 +1,19 @@
+index.html
+  s_359dc5faf73f5c::t_8dad698223e038 66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "50f88542b9a2fd2564f8d288c3624ca6f7dd0ec0",
+  "prompts": {},
+  "sessions": {
+    "s_359dc5faf73f5c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22a5c-fb6f-7281-81f9-f762201c828d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "jiaming.lin <jiaming.lin@ly.com>"
+    }
+  }
+}
