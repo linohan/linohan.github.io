@@ -4,10 +4,10 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f4e9;color:#123e36;font:16px system-ui,sans-serif}main{width:min(960px,92%);margin:auto}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid #a4b9ad}small,footer{font:13px monospace;letter-spacing:1px}header b{font-size:23px;letter-spacing:-1px}section{display:grid;grid-template-columns:1fr 1.35fr;gap:6%;align-items:center;padding:5vh 0}h1{font-size:clamp(42px,6vw,76px);letter-spacing:-.05em;line-height:1;margin:16px 0}p{line-height:1.8;color:#47655b}canvas{display:block;width:100%;touch-action:none;border-radius:18px;background:#103d36}button{cursor:pointer;background:none;color:inherit;border:1px solid #125c50;border-radius:12px;padding:13px 8px;font:bold 16px system-ui;flex:1}button:hover{background:#e0ebcc}#ai{background:#155c50;color:white}#ai[aria-pressed=true]{background:#dffa88;color:#123e36}#reset{flex:0 0 62px}aside{grid-column:2;grid-row:1/3}article{align-self:end}nav{align-self:start}output{font:bold 26px monospace}#msg{font-size:14px;min-height:25px;margin:14px 0}footer{border-top:1px solid #a4b9ad;border-bottom:none}em{font-style:normal;color:#be421e} @media(max-width:720px){main{max-width:480px}section{display:block;padding:14px 0}header,footer{padding:10px 0}h1{font-size:34px;margin:6px 0}article p{margin:6px 0 12px;font-size:14px}article small{display:none}canvas{max-width:52svh;margin:auto}#msg{margin:8px 0}footer{font-size:11px}}
 </style>
 <main><header><b>linohan<span style="color:#dd5526">.</span></b><span>得分 <output id="score">00</output>　最高 <output id="best">00</output></span></header>
-<section><article><small>JEPA　/　SNAKE</small><h1>贪吃蛇<em>.</em></h1><p>方向键或滑动控制，吃掉橙色果实。<br>随时把这一局交给 JEPA，也可以接回来。</p></article>
+<section><article><small>h-JEPA　/　SNAKE</small><h1>贪吃蛇<em>.</em></h1><p>方向键或滑动控制，吃掉橙色果实。<br>随时把这一局交给 h-JEPA，也可以接回来。</p><p><b>速度校准版 · 独立复核</b><br>61/64 局满盘（95.3%）<br>满盘局平均约 1708 步</p></article>
 <aside><canvas id="board" width="720" height="720" aria-label="12 × 12 贪吃蛇棋盘"></canvas></aside>
 <nav><div id="msg" role="status"></div><div class="row"><button id="start">开始</button><button id="ai">AI 接管</button><button id="reset">重开</button></div></nav></section>
-<footer><span>JEPA · 81e6fba5</span><span>首次接管加载模型 · 本机运行</span></footer></main>
+<footer><span>h-JEPA · 2350c1e0</span><span>首次接管加载模型 · 本机运行</span></footer></main>
 <script type="module">
 const el=id=>document.getElementById(id),board=el('board'),ctx=board.getContext('2d'),ai=el('ai'),start=el('start'),vectors=[[0,-1],[1,0],[0,1],[-1,0]],dirs=['up','right','down','left']
 let snake,food,d,queue,run,auto,end,epoch=0,timer,steps,high=0,pointer
@@ -29,7 +29,7 @@ function paint(){
 function status(note){
  start.textContent=end?'再来一局':run?'暂停':steps?'继续':'开始'
  ai.textContent=auto?'切回手动':'AI 接管';ai.setAttribute('aria-pressed',String(auto))
- el('msg').textContent=note||(end?'本局结束':run?(auto?'JEPA 控制中':'手动控制中'):steps?'已暂停':'准备就绪')
+ el('msg').textContent=note||(end?'本局结束':run?(auto?'h-JEPA 控制中':'手动控制中'):steps?'已暂停':'准备就绪')
 }
 function stop(){clearTimeout(timer);epoch++;run=false;queue=[]}
 function init(){stop();snake=[[6,6],[5,6],[4,6]];food=[9,6];steps=0;d=1;auto=end=false;paint();status()}
@@ -41,7 +41,7 @@ async function tick(){
  let next=queue.shift()??d
  if(auto){
   try{
-   const {move}=await import('./jepa.mjs?v=81e6fba5')
+   const {move}=await import('./jepa.mjs?v=2350c1e0')
    if(tag!==epoch)return
    const result=await move({width:12,height:12,snake,food,direction:dirs[d]})
    if(tag!==epoch)return

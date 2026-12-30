@@ -3,7 +3,7 @@ ort.env.wasm.numThreads=1
 const dirs=['up','right','down','left']
 let pending
 async function load(){
- const [tiles,model]=await Promise.all(['tiles.bin','81e6fba5.onnx'].map(async name=>{
+ const [tiles,model]=await Promise.all(['tiles.bin','2350c1e0.onnx'].map(async name=>{
  const r=await fetch(new URL(name,import.meta.url))
  if(!r.ok)throw Error(name)
  return new Uint8Array(await r.arrayBuffer())
