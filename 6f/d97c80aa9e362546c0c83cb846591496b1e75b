@@ -1,0 +1,16 @@
+index.html
+  h_03f4412a5ea6ee 7,10,32,44
+jepa.mjs
+  h_03f4412a5ea6ee 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6fd97c80aa9e362546c0c83cb846591496b1e75b",
+  "prompts": {},
+  "humans": {
+    "h_03f4412a5ea6ee": {
+      "author": "jiaming.lin <jiaming.lin@ly.com>"
+    }
+  }
+}
