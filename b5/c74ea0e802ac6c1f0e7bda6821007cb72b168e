@@ -1,0 +1,14 @@
+index.html
+  h_03f4412a5ea6ee 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b5c74ea0e802ac6c1f0e7bda6821007cb72b168e",
+  "prompts": {},
+  "humans": {
+    "h_03f4412a5ea6ee": {
+      "author": "jiaming.lin <jiaming.lin@ly.com>"
+    }
+  }
+}
