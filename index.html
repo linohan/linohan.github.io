@@ -7,7 +7,7 @@
 <section><article><small>JEPA　/　SNAKE</small><h1>贪吃蛇<em>.</em></h1><p>方向键或滑动控制，吃掉橙色果实。<br>随时把这一局交给 JEPA，也可以接回来。</p></article>
 <aside><canvas id="board" width="720" height="720" aria-label="12 × 12 贪吃蛇棋盘"></canvas></aside>
 <nav><div id="msg" role="status"></div><div class="row"><button id="start">开始</button><button id="ai">AI 接管</button><button id="reset">重开</button></div></nav></section>
-<footer><span>12 × 12　/　JEPA</span><span>首次接管加载模型 · 本机运行</span></footer></main>
+<footer><span>JEPA · 81e6fba5</span><span>首次接管加载模型 · 本机运行</span></footer></main>
 <script type="module">
 const el=id=>document.getElementById(id),board=el('board'),ctx=board.getContext('2d'),ai=el('ai'),start=el('start'),vectors=[[0,-1],[1,0],[0,1],[-1,0]],dirs=['up','right','down','left']
 let snake,food,d,queue,run,auto,end,epoch=0,timer,steps,high=0,pointer
@@ -41,7 +41,7 @@ async function tick(){
  let next=queue.shift()??d
  if(auto){
   try{
-   const {move}=await import('./jepa.mjs')
+   const {move}=await import('./jepa.mjs?v=81e6fba5')
    if(tag!==epoch)return
    const result=await move({width:12,height:12,snake,food,direction:dirs[d]})
    if(tag!==epoch)return
